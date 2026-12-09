@@ -1,0 +1,14 @@
+# Python Cache
+__pycache__/
+server/__pycache__/
+server/src/Telo-server/__pycache__
+*.py[cod]
+
+# Virtual enviroment
+.venv/
+venv/
+
+# IDE Settings
+.vscode/
+.idea/
+

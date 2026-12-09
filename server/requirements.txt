@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+pwdlib[argon2]
+pyJWT
+python-jose
+passlib
+dotenv
+python-multipart
