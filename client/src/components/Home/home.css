@@ -1,0 +1,47 @@
+
+.home-container {
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    display: grid;
+    grid-template-columns: 60% 40%;
+    overflow: hidden;
+}
+
+.human-container {
+    width: 100%;
+    height: calc(100vh - 80px);
+    min-height: 600px;
+    position: relative;
+}
+
+.anatomy-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+}
+
+.anatomy-info h1 {
+    font-size: 2.5rem;
+}
+
+.anatomy-info p {
+    font-size: 1rem;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .home-container {
+        grid-template-columns: 1fr;
+    }
+
+    .human-container {
+        height: 70vh;
+        min-height: 450px;
+    }
+
+    .anatomy-info {
+        padding: 24px;
+    }
+}

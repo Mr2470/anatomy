@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from 'react'
+import VergilPortal from './vergilPortal'
 import './about.css'
 
 function About() {
@@ -12,7 +13,8 @@ I'm particularly interested in programming and software development, where I can
 
 I believe in continuous improvement, independence, and challenging myself to go beyond what I already know. I'm always looking for new things to learn, new problems to solve, and opportunities to turn my ideas into something meaningful.
 You can learn more about me at artaroshan.com.`,
-            linktoimg: '/arta.jpg'
+            linktoimg: '/arta.jpg',
+            linktoPortfolio: 'https://artaroshan.com'
         },
         {
             fullName: 'Ali Hossein Nejad',
@@ -22,12 +24,45 @@ You can learn more about me at artaroshan.com.`,
     ]
 
     const containerRef = useRef(null)
+    const portalStarted = useRef(false)
+
+    const [portalOpen, setPortalOpen] = useState(false)
 
     const [entered, setEntered] = useState(
         () =>
             typeof IntersectionObserver === 'undefined' ||
             window.matchMedia('(prefers-reduced-motion: reduce)').matches
     )
+
+    const openPortal = (event) => {
+        event.preventDefault()
+
+        if (portalStarted.current) return
+
+        portalStarted.current = true
+        setPortalOpen(true)
+    }
+
+    const renderParagraph = (paragraph) => {
+        const parts = paragraph.split('artaroshan.com')
+
+        if (parts.length === 1) return paragraph
+
+        return parts.map((part, index) => (
+            <span key={index}>
+                {part}
+                {index < parts.length - 1 && (
+                    <a
+                        className="portfolioLink"
+                        href={CREATORS[0].linktoPortfolio}
+                        onClick={openPortal}
+                    >
+                        artaroshan.com
+                    </a>
+                )}
+            </span>
+        ))
+    }
 
     useEffect(() => {
         const node = containerRef.current
@@ -84,13 +119,15 @@ You can learn more about me at artaroshan.com.`,
                         <div className="cardBody">
                             {creator.description.split(/\n{2,}/).map((paragraph, position) => (
                                 <p key={position} style={{ '--p': position }}>
-                                    {paragraph}
+                                    {renderParagraph(paragraph)}
                                 </p>
                             ))}
                         </div>
                     </article>
                 ))}
             </div>
+
+            {portalOpen && <VergilPortal url={CREATORS[0].linktoPortfolio} />}
         </div>
     )
 }
