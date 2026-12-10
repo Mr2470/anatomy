@@ -1,0 +1,376 @@
+.navBarContainer {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: rgba(15, 23, 42, 0.08);
+    --surface: #f8fafc;
+    --pad: clamp(20px, 3.2vw, 56px);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 var(--pad);
+    border-bottom: 1px solid transparent;
+    background-color: transparent;
+    transition:
+        background-color 0.5s var(--ease),
+        border-color 0.5s var(--ease),
+        box-shadow 0.5s var(--ease);
+    animation: navDrop 0.7s var(--ease) both;
+}
+
+.navBarContainer.isScrolled {
+    background-color: rgba(248, 250, 252, 0.78);
+    border-bottom-color: var(--line);
+    box-shadow: 0 10px 30px -24px rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+.navBar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(16px, 3vw, 48px);
+    height: 88px;
+    transition: height 0.45s var(--ease);
+}
+
+.navBarContainer.isScrolled .navBar {
+    height: 68px;
+}
+
+
+.navBarBrand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0;
+    animation: navFadeUp 0.8s var(--ease) 0.1s forwards;
+}
+
+.navBarMark {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    transition: transform 0.6s var(--ease);
+}
+
+.navBarMark::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background-color: var(--ink);
+    transition: transform 0.6s var(--ease), opacity 0.6s var(--ease);
+}
+
+.navBarBrand:hover .navBarMark {
+    transform: rotate(90deg);
+}
+
+.navBarBrand:hover .navBarMark::after {
+    transform: scale(0.45);
+    opacity: 0.7;
+}
+
+.navBarName {
+    margin: 0;
+    font-family: main_font, serif;
+    font-weight: 400;
+    font-size: clamp(19px, 1.6vw, 26px);
+    line-height: 1;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+
+.navBarPanel {
+    display: contents;
+}
+
+.navBarLinks,
+.authNavBar {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1.6vw, 26px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navBarLinks {
+    margin-left: auto;
+}
+
+.navBarLinks li,
+.authNavBar li {
+    opacity: 0;
+    animation: navFadeUp 0.8s var(--ease) forwards;
+    animation-delay: calc(0.2s + var(--i, 0) * 0.08s);
+}
+
+.navBarLink,
+.navBarAuth {
+    font-family: main_font, serif;
+    font-size: clamp(13px, 1vw, 16px);
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+        color 0.35s var(--ease),
+        transform 0.35s var(--ease),
+        background-color 0.35s var(--ease),
+        border-color 0.35s var(--ease),
+        box-shadow 0.35s var(--ease);
+}
+
+.navBarLink {
+    position: relative;
+    display: inline-block;
+    padding: 12px 4px;
+    color: var(--muted);
+}
+
+.navBarLink::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    bottom: 6px;
+    height: 1.5px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.45s var(--ease);
+}
+
+.navBarLink:hover,
+.navBarLink:focus-visible {
+    color: var(--ink);
+    transform: translateY(-1px);
+}
+
+.navBarLink:hover::after,
+.navBarLink:focus-visible::after,
+.navBarLink.isActive::after {
+    transform: scaleX(1);
+}
+
+.navBarLink.isActive {
+    color: var(--ink);
+}
+
+.navBarAuth {
+    display: inline-block;
+    padding: 11px 20px;
+    color: var(--ink);
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.navBarAuth:hover,
+.navBarAuth:focus-visible {
+    background-color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.22);
+    box-shadow: 0 10px 22px -18px rgba(15, 23, 42, 0.7);
+    transform: translateY(-1px);
+}
+
+.navBarAuth.isActive {
+    color: var(--surface);
+    background-color: var(--ink);
+    border-color: var(--ink);
+}
+
+/* Toggle */
+
+.navBarToggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 0 11px;
+    margin-left: auto;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.navBarToggle span {
+    display: block;
+    height: 1.5px;
+    width: 100%;
+    border-radius: 2px;
+    background-color: var(--ink);
+    transition: transform 0.4s var(--ease), opacity 0.3s var(--ease);
+}
+
+.navBarToggle span:last-child {
+    width: 62%;
+    margin-left: auto;
+}
+
+.navBarContainer.isOpen .navBarToggle span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+}
+
+.navBarContainer.isOpen .navBarToggle span:last-child {
+    width: 100%;
+    transform: translateY(-3.75px) rotate(-45deg);
+}
+
+/* Responsive */
+
+@media (max-width: 820px) {
+    .navBar {
+        height: 68px;
+    }
+
+    .navBarContainer.isScrolled .navBar {
+        height: 62px;
+    }
+
+    .navBarToggle {
+        display: flex;
+    }
+
+    .navBarPanel {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: calc(-1 * var(--pad));
+        right: calc(-1 * var(--pad));
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px var(--pad) 22px;
+        background-color: rgba(248, 250, 252, 0.96);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 24px 40px -32px rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition:
+            opacity 0.35s var(--ease),
+            transform 0.35s var(--ease),
+            visibility 0.35s var(--ease);
+    }
+
+    .navBarContainer.isOpen .navBarPanel {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .navBarLinks,
+    .authNavBar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        width: 100%;
+    }
+
+    .navBarLinks {
+        margin-left: 0;
+    }
+
+    .navBarLinks li,
+    .authNavBar li {
+        animation: none;
+        opacity: 1;
+        transform: translateY(-6px);
+        transition: transform 0.45s var(--ease);
+        transition-delay: calc(var(--i, 0) * 0.05s);
+    }
+
+    .navBarContainer.isOpen .navBarLinks li,
+    .navBarContainer.isOpen .authNavBar li {
+        transform: translateY(0);
+    }
+
+    .navBarLink {
+        display: block;
+        padding: 14px 2px;
+        font-size: 15px;
+    }
+
+    .navBarLink::after {
+        left: 2px;
+        right: auto;
+        width: 22px;
+        bottom: 8px;
+        transform-origin: left;
+    }
+
+    .authNavBar {
+        margin-top: 12px;
+    }
+
+    .navBarAuth {
+        display: block;
+        padding: 15px 20px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .navBarName {
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navBarContainer,
+    .navBarBrand,
+    .navBarLinks li,
+    .authNavBar li,
+    .navBarLink,
+    .navBarLink::after,
+    .navBarAuth,
+    .navBarName,
+    .navBarMark,
+    .navBarMark::after,
+    .navBarToggle span,
+    .navBarPanel {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+        opacity: 1;
+    }
+}
+
+@keyframes navDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes navFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

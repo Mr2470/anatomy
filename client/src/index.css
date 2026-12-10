@@ -1,0 +1,11 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #F8FAFC;
+    min-width: 100vw;
+    min-height: 100vh;
+}
+@font-face {
+    font-family: main_font;
+    src: url('/public/fonts/MontenegrinGothicOne-Regular.ttf');
+}
